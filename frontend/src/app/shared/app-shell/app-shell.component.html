@@ -1,0 +1,27 @@
+<div class="app-shell">
+  <header class="topbar">
+    <app-brand />
+    @if (user(); as currentUser) {
+      <div class="topbar__account">
+        <span class="topbar__avatar" aria-hidden="true">{{ currentUser.fullName.charAt(0) }}</span>
+        <span class="topbar__identity">
+          <strong>{{ currentUser.fullName }}</strong>
+          <small>{{ currentUser.role === 'ADMIN' ? 'Administrador' : 'Cliente' }}</small>
+        </span>
+        <button class="icon-button" type="button" (click)="logout()" aria-label="Cerrar sesión">↪</button>
+      </div>
+    }
+  </header>
+
+  <main class="page-shell">
+    <section class="page-heading">
+      <div>
+        <span class="eyebrow">{{ eyebrow() }}</span>
+        <h1>{{ title() }}</h1>
+        <p>{{ subtitle() }}</p>
+      </div>
+      <div class="secure-chip"><span aria-hidden="true">✓</span> Sesión protegida</div>
+    </section>
+    <ng-content />
+  </main>
+</div>

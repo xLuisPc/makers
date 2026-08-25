@@ -1,0 +1,71 @@
+# Documentación y archivos locales
+docs/
+*.pdf
+
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+*.local
+backend/src/main/resources/application-local.yml
+backend/src/main/resources/application-local.yaml
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# Editores e IDE
+.idea/
+.vscode/
+.fleet/
+.settings/
+.project
+.classpath
+*.iml
+*.swp
+*.swo
+*~
+
+# Herramientas locales
+.co[d]ex/
+.agents/
+
+# Java, Maven y JVM
+backend/target/
+backend/.m2/
+/target/
+/out/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+.attach_pid*
+
+# Angular, Node.js y pruebas frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+frontend/.cache/
+frontend/.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Bases de datos y archivos de ejecución local
+*.mv.db
+*.trace.db
+*.h2.db
+*.db-journal
+
+# Temporales
+tmp/
+temp/
+.cache/
+*.tmp
+*.temp

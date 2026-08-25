@@ -1,0 +1,89 @@
+<app-shell
+  eyebrow="Panel administrativo"
+  title="Centro de decisiones"
+  subtitle="Revisa solicitudes, valida el riesgo y registra cada decisión."
+>
+  <section class="stats-grid">
+    <article class="stat-card stat-card--amber">
+      <span class="stat-card__icon" aria-hidden="true">◷</span>
+      <div><span>Por revisar</span><strong>{{ pending() }}</strong><small>Requieren una decisión</small></div>
+    </article>
+    <article class="stat-card stat-card--green">
+      <span class="stat-card__icon" aria-hidden="true">$</span>
+      <div><span>Capital aprobado</span><strong>{{ formatMoney(approvedAmount()) }}</strong><small>Acumulado total</small></div>
+    </article>
+    <article class="stat-card">
+      <span class="stat-card__icon" aria-hidden="true">#</span>
+      <div><span>Clientes</span><strong>{{ clients() }}</strong><small>Usuarios registrados</small></div>
+    </article>
+  </section>
+
+  <article class="panel admin-panel">
+    <div class="panel__heading panel__heading--spread admin-heading">
+      <div><h2>Solicitudes de préstamo</h2><p>Las decisiones finales no pueden revertirse.</p></div>
+      <div class="table-tools">
+        <label class="search-field">
+          <span aria-hidden="true">⌕</span>
+          <input [value]="search()" (input)="setSearch($event)" placeholder="Buscar cliente" aria-label="Buscar cliente">
+        </label>
+        <select [value]="filter()" (change)="setFilter($event)" aria-label="Filtrar por estado">
+          <option value="ALL">Todos</option>
+          <option value="PENDING">Pendientes</option>
+          <option value="APPROVED">Aprobados</option>
+          <option value="REJECTED">Rechazados</option>
+        </select>
+      </div>
+    </div>
+
+    <app-error-notice [error]="error()" />
+    @if (loading()) {
+      <div class="loading-rows" aria-label="Cargando solicitudes"><i></i><i></i><i></i></div>
+    } @else if (filteredLoans().length === 0) {
+      <app-empty-state title="No hay resultados" description="Prueba otro estado o término de búsqueda." />
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Solicitante</th><th>Monto</th><th>Plazo</th><th>Fecha</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr>
+          </thead>
+          <tbody>
+            @for (loan of filteredLoans(); track loan.id) {
+              <tr>
+                <td>
+                  <span class="person-cell">
+                    <b>{{ userFor(loan.userId)?.fullName ?? 'Usuario' }}</b>
+                    <small>{{ userFor(loan.userId)?.email ?? loan.userId }}</small>
+                  </span>
+                </td>
+                <td><strong>{{ formatMoney(loan.amount) }}</strong></td>
+                <td>{{ loan.termMonths }} meses</td>
+                <td>{{ formatDate(loan.createdAt) }}</td>
+                <td><app-status-pill [status]="loan.status" /></td>
+                <td>
+                  @if (loan.status === 'PENDING') {
+                    <span class="decision-actions">
+                      <button
+                        class="button button--approve"
+                        type="button"
+                        (click)="decide(loan.id, 'APPROVED')"
+                        [disabled]="mutating()"
+                      >✓ Aprobar</button>
+                      <button
+                        class="button button--reject"
+                        type="button"
+                        (click)="decide(loan.id, 'REJECTED')"
+                        [disabled]="mutating()"
+                      >× Rechazar</button>
+                    </span>
+                  } @else {
+                    <small class="resolved-label">Resuelto</small>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </article>
+</app-shell>
